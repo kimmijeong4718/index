@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 디지털 역량 - 체계</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        /* 1. 공통 레이아웃 */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column;
+            min-height: 100vh;
+            text-align: center;
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            background-color: #ffffff; color: #333;
+        }
+
+        /* 2. 네비게이션 (통합 드롭다운 메뉴 적용) */
+        nav {
+            width: 100%; padding: 3vh 0 4.5vh 0;
+            border-bottom: 1.5px solid #f0f0f0;
+            background-color: #ffffff; position: sticky; top: 0; z-index: 1000;
+        }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 3.5vw; margin: 0; padding: 0; }
+        nav li { position: relative; }
+
+        nav a {
+            text-decoration: none; color: #222; font-weight: 800; font-size: 1.15rem;
+            padding-bottom: 8px; border-bottom: 3.5px solid transparent;
+            transition: all 0.25s ease; display: block;
+        }
+        nav a:hover { color: #007bff; border-bottom: 3.5px solid #007bff; }
+        .home-link { color: #007bff !important; }
+
+        /* 드롭다운 스타일 */
+        .dropdown {
+            position: absolute;
+            top: 100%; left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background-color: #ffffff;
+            display: flex; flex-direction: column; 
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            padding: 10px 0;
+            list-style: none;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            min-width: 150px;
+            z-index: 2000;
+        }
+
+        nav li:hover .dropdown {
+            opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(5px);
+        }
+
+        .dropdown a {
+            padding: 12px 20px; font-size: 1.05rem; font-weight: 700;
+            color: #555; border: none !important;
+            transition: background 0.2s;
+        }
+        .dropdown a:hover { background-color: #f8f9fa; color: #007bff; }
+
+        /* 3. 본문 컨테이너 */
+        main {
+            flex: 1; width: 92vw; max-width: 1100px; margin: 5vh auto;
+            padding: 50px 30px; border-radius: 40px;
+            background: linear-gradient(135deg, rgba(224, 242, 255, 0.6) 0%, rgba(255, 253, 224, 0.6) 100%);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        h1 { font-size: 2.4rem; font-weight: 900; color: #0056b3; margin-bottom: 15px; }
+        .sub-header { font-size: 1.2rem; color: #555; font-weight: 600; margin-bottom: 50px; }
+
+        /* 4. 인포그래픽형 역량 체계 디자인 */
+        .system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .area-card {
+            background: #ffffff;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0, 86, 179, 0.05);
+            transition: all 0.3s ease;
+            display: flex; flex-direction: column;
+        }
+        .area-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0, 86, 179, 0.1); border-color: #007bff; }
+
+        .badge {
+            display: inline-block; padding: 6px 14px; border-radius: 12px;
+            background: #eef7ff; color: #007bff; font-weight: 800; font-size: 0.85rem; margin-bottom: 15px;
+        }
+
+        .area-name { font-size: 1.35rem; font-weight: 900; color: #222; margin-bottom: 12px; }
+        
+        .definition {
+            font-size: 0.95rem; color: #444; line-height: 1.6;
+            background: #f9fbff; padding: 15px; border-radius: 15px;
+            margin-bottom: 20px; font-weight: 600; word-break: keep-all;
+        }
+
+        .detail-list { padding: 0; margin: 0; list-style: none; }
+        .detail-list li {
+            font-size: 0.9rem; color: #666; margin-bottom: 8px;
+            padding-left: 18px; position: relative; line-height: 1.5;
+        }
+        .detail-list li::before {
+            content: '•'; position: absolute; left: 0; color: #007bff; font-weight: bold;
+        }
+
+        /* 5. 푸터 */
+        footer { padding: 3vh 0; border-top: 1px solid #f0f0f0; margin-top: 3vh; }
+        footer p { font-size: 0.9rem; color: #999; margin: 0; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="home-link">🏠 홈</a></li>
+            <li>
+                <a href="#">AI 디지털 역량</a>
+                <ul class="dropdown">
+                    <li><a href="concept.html">개념</a></li>
+                    <li><a href="system.html">체계</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">디지털 리터러시</a>
+                <ul class="dropdown">
+                    <li><a href="literacy_concept.html">개념</a></li>
+                    <li><a href="literacy_system.html">체계</a></li>
+                    <li><a href="literacy_type.html">종류</a></li>
+                </ul>
+            </li>
+            <li><a href="quiz.html">디지털 시민성</a></li>
+            <li><a href="game.html">게임</a></li>
+            <li><a href="info.html">자가진단</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>학생 AI 디지털 역량 체계</h1>
+        <p class="sub-header">미래 사회를 살아갈 학생들을 위한 5대 핵심 역량 영역</p>
+
+        <div class="system-grid">
+            <div class="area-card">
+                <span class="badge">영역 01</span>
+                <div class="area-name">AI 디지털 기술 이해</div>
+                <div class="definition">기기, 도구, 콘텐츠 및 서비스를 목적에 따라 효율적으로 다루는 능력</div>
+                <ul class="detail-list">
+                    <li>디지털 기기 및 네트워크 작동 원리 파악</li>
+                    <li>SW 종류별(도구, 플랫폼 등) 기능과 원리 이해</li>
+                    <li>웹서비스(SNS, OTT, 금융 등) 특징과 주의점 인식</li>
+                    <li>최신 기술(메타버스, VR/AR) 및 AI 원리 이해</li>
+                </ul>
+            </div>
+
+            <div class="area-card">
+                <span class="badge">영역 02</span>
+                <div class="area-name">AI 디지털 정보와 데이터 활용</div>
+                <div class="definition">데이터를 검색하고 비판적으로 분석·평가하여 체계적으로 관리하는 역량</div>
+                <ul class="detail-list">
+                    <li>목적에 맞는 디지털 정보/데이터 탐색 및 수집</li>
+                    <li>신뢰성과 적합성 기반의 비판적 정보 평가</li>
+                    <li>수집된 데이터의 체계적 저장 및 분류</li>
+                </ul>
+            </div>
+
+            <div class="area-card">
+                <span class="badge">영역 03</span>
+                <div class="area-name">AI 디지털 기반 의사소통·문제해결</div>
+                <div class="definition">기술을 활용하여 사람들과 소통하고 데이터 공유를 통해 협력하는 능력</div>
+                <ul class="detail-list">
+                    <li>디지털 환경 내 개인/공동체와의 원활한 소통</li>
+                    <li>공동 목적 달성을 위한 온라인 협업 및 공유</li>
+                </ul>
+            </div>
+
+            <div class="area-card">
+                <span class="badge">영역 04</span>
+                <div class="area-name">콘텐츠 생산 및 컴퓨팅 사고</div>
+                <div class="definition">창의적 사고로 콘텐츠를 생산하고 AI 자원을 활용해 문제를 해결하는 역량</div>
+                <ul class="detail-list">
+                    <li>목적과 상황에 맞는 디지털 콘텐츠 수정 및 창작</li>
+                    <li>컴퓨팅 사고 기반 프로그램(알고리즘, 앱) 수정/창조</li>
+                    <li>일상 문제를 해결하기 위한 디지털 자원의 능동적 활용</li>
+                </ul>
+            </div>
+
+            <div class="area-card">
+                <span class="badge">영역 05</span>
+                <div class="area-name">AI 디지털 안전과 웰빙</div>
+                <div class="definition">디지털 기기 및 서비스를 안전하고 건강하게 사용할 수 있는 역량</div>
+                <ul class="detail-list">
+                    <li>디지털 환경에서의 나와 타인 보호 및 책임감</li>
+                    <li>기기 활용이 신체·심리에 미치는 영향 인식</li>
+                    <li>인식 기반의 건강한 디지털 사용 습관 형성</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Kim Mi-jeong. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

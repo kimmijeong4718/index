@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 디지털 역량 - 개념</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        /* 1. 전체 레이아웃 */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column;
+            min-height: 100vh;
+            text-align: center;
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* 2. 상단 메뉴 및 드롭다운 (디지털교육.html과 동일하게 강화) */
+        nav {
+            width: 100%; padding: 3vh 0 4.5vh 0;
+            border-bottom: 1.5px solid #f0f0f0;
+            background-color: #ffffff;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 3.5vw; margin: 0; padding: 0; }
+        nav li { position: relative; }
+
+        nav a {
+            text-decoration: none; color: #222; font-weight: 800; font-size: 1.15rem;
+            padding-bottom: 8px; border-bottom: 3.5px solid transparent;
+            transition: all 0.25s ease;
+            display: block;
+        }
+        nav a:hover { color: #007bff; border-bottom: 3.5px solid #007bff; }
+        
+        .home-link { color: #007bff !important; }
+
+        /* 드롭다운 스타일 */
+        .dropdown {
+            position: absolute;
+            top: 100%; left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background-color: #ffffff;
+            display: flex; flex-direction: column; 
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            padding: 10px 0;
+            list-style: none;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            min-width: 150px;
+            z-index: 2000;
+        }
+
+        nav li:hover .dropdown {
+            opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(5px);
+        }
+
+        .dropdown a {
+            padding: 12px 20px; font-size: 1.05rem; font-weight: 700;
+            color: #555; border: none !important;
+            transition: background 0.2s;
+        }
+        .dropdown a:hover { background-color: #f8f9fa; color: #007bff; }
+
+        /* 3. 본문 메인 카드 및 디자인 */
+        main {
+            flex: 1; width: 85vw; max-width: 950px; margin: 5vh auto;
+            padding: 50px 40px; border-radius: 40px;
+            background: linear-gradient(135deg, rgba(224, 242, 255, 0.6) 0%, rgba(255, 253, 224, 0.6) 100%);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        h1 { font-size: 2.4rem; font-weight: 900; color: #0056b3; margin-bottom: 5vh; }
+        
+        .intro-box { 
+            background: #fff; padding: 30px; border-radius: 20px; 
+            margin-bottom: 6vh; box-shadow: 0 5px 15px rgba(0,0,0,0.03); 
+            line-height: 1.8; font-size: 1.2rem; font-weight: 600; 
+            word-break: keep-all;
+        }
+        .highlight { color: #007bff; font-weight: 800; border-bottom: 2px solid #007bff; }
+
+        .card-container { display: flex; justify-content: center; gap: 20px; margin: 4vh 0; flex-wrap: wrap; }
+        .card { 
+            flex: 1; min-width: 260px; background: #fff; padding: 25px; 
+            border-radius: 20px; border: 1px solid #eee; text-align: left; 
+            transition: all 0.3s;
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,123,0.08); }
+        .card h3 { font-size: 1.35rem; color: #007bff; margin-top: 0; }
+
+        .vision-section { 
+            background: rgba(255, 255, 255, 0.8); padding: 35px; border-radius: 25px; 
+            border-left: 6px solid #007bff; text-align: left; margin-top: 6vh; 
+        }
+
+        /* 4. 하단 푸터 */
+        footer { padding: 3vh 0; border-top: 1px solid #f0f0f0; margin-top: 3vh; }
+        footer p { font-size: 0.95rem; color: #888; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="home-link">🏠 홈</a></li>
+            <li>
+                <a href="#">AI 디지털 역량</a>
+                <ul class="dropdown">
+                    <li><a href="concept.html">개념</a></li>
+                    <li><a href="system.html">체계</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">디지털 리터러시</a>
+                <ul class="dropdown">
+                    <li><a href="literacy_concept.html">개념</a></li>
+                    <li><a href="literacy_system.html">체계</a></li>
+                    <li><a href="literacy_type.html">종류</a></li>
+                </ul>
+            </li>
+            <li><a href="quiz.html">디지털 시민성</a></li>
+            <li><a href="game.html">게임</a></li>
+            <li><a href="info.html">자가진단</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>AI 역량의 정의와 구성 요소</h1>
+        <div class="intro-box">
+            일반 역량이 AI와 접목된 <span class="highlight">AI 역량</span>은<br>
+            <span class="highlight">지식, 기술, 태도</span>가 조화를 이루는 능력입니다.
+        </div>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>🛠️ 기술 (Skill)</h3>
+                <p>• AI 알고리즘 이해<br>• 프로그래밍 언어 활용<br>• 데이터 분석 기술</p>
+            </div>
+            <div class="card">
+                <h3>📚 지식 (Knowledge)</h3>
+                <p>• AI 작동 원리와 이론<br>• 산업 및 일상 응용 분야<br>• 윤리 및 사회적 영향력</p>
+            </div>
+            <div class="card">
+                <h3>🤝 태도 (Attitude)</h3>
+                <p>• 원활한 협업과 의사소통<br>• 최신 기술 학습 자세<br>• 비판적 사고력</p>
+            </div>
+        </div>
+
+        <div class="vision-section">
+            <h2>💡 우리가 지향해야 할 실질적 역량</h2>
+            <p><strong>AI와 디지털 기기를 활용해 정보를 검색</strong>하고, 이를 바탕으로 <strong>최선의 의사결정과 문제 해결</strong>을 하는 역량이 중요합니다.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Kim Mi-jeong. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

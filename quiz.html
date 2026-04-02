@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디지털 시민성 - 개념 및 역사</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        /* 1. 기본 레이아웃 (디자인 유지) */
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; padding: 0; min-height: 100vh; display: flex; flex-direction: column;
+            font-family: 'Pretendard', sans-serif; background-color: #f8faff; color: #333; 
+            overflow-x: hidden; text-align: center; 
+        }
+        
+        /* 2. 네비게이션 */
+        nav {
+            width: 100%; padding: 3vh 0 4.5vh 0;
+            border-bottom: 1.5px solid #f0f0f0;
+            background-color: #ffffff; position: sticky; top: 0; z-index: 1000;
+        }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 3.5vw; margin: 0; padding: 0; }
+        nav li { position: relative; }
+        nav a {
+            text-decoration: none; color: #222; font-weight: 800; font-size: 1.15rem;
+            padding-bottom: 8px; border-bottom: 3.5px solid transparent;
+            transition: all 0.25s ease; display: block;
+        }
+        nav a:hover { color: #007bff; border-bottom: 3.5px solid #007bff; }
+        .home-link { color: #007bff !important; }
+        .active-link { color: #007bff !important; border-bottom: 3.5px solid #007bff !important; }
+
+        .dropdown {
+            position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px);
+            background-color: #ffffff; display: flex; flex-direction: column; 
+            border-radius: 15px; box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            padding: 10px 0; list-style: none; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease; border: 1px solid #f0f0f0; min-width: 150px; z-index: 2000;
+        }
+        nav li:hover .dropdown { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(5px); }
+        .dropdown a { padding: 12px 20px; font-size: 1.05rem; font-weight: 700; color: #555; border: none !important; }
+
+        /* 3. 메인 컨텐츠 영역 */
+        main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 60px 20px; animation: fadeInUpContent 0.8s ease-out; }
+        @keyframes fadeInUpContent { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        header { margin-bottom: 50px; }
+        header h1 { font-size: 2.8rem; font-weight: 900; background: linear-gradient(135deg, #0056b3 0%, #2c3e50 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; }
+        header p { font-size: 1.25rem; color: #666; max-width: 800px; margin: 0 auto; line-height: 1.6; word-break: keep-all; font-weight: 600; }
+
+        .definition-section { display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; max-width: 1000px; margin-bottom: 80px; align-items: center; text-align: left; }
+        .concept-visual { display: flex; flex-direction: column; align-items: center; background: #fff; border-radius: 40px; padding: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.05); }
+        .icon-box { font-size: 4rem; margin-bottom: 20px; }
+        .visual-label { font-size: 1.4rem; font-weight: 800; color: #007bff; margin-bottom: 10px; }
+        .plus-sign { font-size: 2rem; color: #ddd; margin: 10px 0; }
+        .concept-text h2 { font-size: 1.8rem; font-weight: 800; color: #1a334d; margin-bottom: 20px; }
+        .concept-text p { font-size: 1.1rem; line-height: 1.8; color: #444; word-break: keep-all; }
+        .highlight { color: #007bff; font-weight: 700; }
+
+        /* 타임라인 구조 전면 수정 */
+        .history-section { max-width: 1100px; width: 100%; }
+        .history-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 50px; color: #1a334d; }
+        
+        .timeline { position: relative; width: 100%; padding: 40px 0; }
+        
+        /* 중앙 세로선 */
+        .timeline::before { 
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); 
+            width: 4px; height: 100%; background: #e0e6ed; border-radius: 2px; 
+        }
+
+        .time-node { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            width: 100%; 
+            margin-bottom: 80px; 
+            position: relative; 
+        }
+
+        /* 중앙 동그라미를 선 위에 절대 배치 */
+        .time-center { 
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            z-index: 20; 
+        }
+        .point { 
+            width: 32px; height: 32px; background: #fff; 
+            border: 6px solid #007bff; border-radius: 50%; 
+            box-shadow: 0 4px 12px rgba(0,123,255,0.4); 
+        }
+
+        /* 왼쪽/오른쪽 컨텐츠 공통 너비 */
+        .time-meta, .time-text { width: 45%; opacity: 0; }
+
+        .time-meta { display: flex; flex-direction: column; gap: 5px; animation: fadeInNode 0.6s ease-out forwards; }
+        .era { font-weight: 800; font-size: 1.4rem; color: #007bff; }
+        .period { font-size: 1.0rem; color: #888; }
+        .focus { font-weight: 700; font-size: 1.1rem; color: #333; }
+
+        .time-text { 
+            background: #fff; padding: 25px; border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f0f4f8; 
+            animation: fadeInCard 0.8s ease-out forwards; 
+            text-align: left; transition: transform 0.3s;
+        }
+        .time-text ul { list-style: none; padding: 0; margin: 0; }
+        .time-text li { position: relative; padding-left: 18px; color: #555; font-size: 0.95rem; line-height: 1.6; margin-bottom: 8px; }
+        .time-text li::before { content: '•'; position: absolute; left: 0; color: #007bff; font-weight: bold; }
+
+        /* 홀수 번째: 메타가 왼쪽, 텍스트가 오른쪽 */
+        .time-node:nth-child(odd) { flex-direction: row; }
+        .time-node:nth-child(odd) .time-meta { text-align: right; }
+
+        /* 짝수 번째: 텍스트가 왼쪽, 메타가 오른쪽 */
+        .time-node:nth-child(even) { flex-direction: row-reverse; }
+        .time-node:nth-child(even) .time-meta { text-align: left; }
+
+        /* 애니메이션 지연 */
+        .time-node:nth-child(1) .time-meta, .time-node:nth-child(1) .time-text { animation-delay: 0.2s; }
+        .time-node:nth-child(2) .time-meta, .time-node:nth-child(2) .time-text { animation-delay: 0.5s; }
+        .time-node:nth-child(3) .time-meta, .time-node:nth-child(3) .time-text { animation-delay: 0.8s; }
+
+        @keyframes fadeInCard { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInNode { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+        footer { padding: 40px 0; border-top: 1px solid #f0f0f0; margin-top: 50px; background: #fff; color: #888; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="home-link">🏠 홈</a></li>
+            <li><a href="#">AI 디지털 역량</a>
+                <ul class="dropdown">
+                    <li><a href="concept.html">개념</a></li>
+                    <li><a href="system.html">체계</a></li>
+                </ul>
+            </li>
+            <li><a href="#">디지털 리터러시</a>
+                <ul class="dropdown">
+                    <li><a href="literacy_concept.html">개념</a></li>
+                    <li><a href="literacy_system.html">체계</a></li>
+                    <li><a href="literacy_type.html">종류</a></li>
+                </ul>
+            </li>
+            <li><a href="quiz.html" class="active-link">디지털 시민성</a></li>
+            <li><a href="game.html">게임</a></li>
+            <li><a href="info.html">자가진단</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1>디지털 시민성(Digital Citizenship)</h1>
+            <p>미래사회의 주역인 청소년이 필수적으로 갖추어야 할 자질이자 태도</p>
+        </header>
+
+        <section class="definition-section">
+            <div class="concept-visual">
+                <div class="icon-box">🏛️</div>
+                <div class="visual-label">시민성 (Citizenship)</div>
+                <div class="plus-sign">+</div>
+                <div class="icon-box" style="font-size: 3rem;">🌐 💻</div>
+                <div class="visual-label">디지털 & 확장된 공간</div>
+            </div>
+            <div class="concept-text">
+                <h2>디지털 시민성의 개념</h2>
+                <p>시민성(시민으로서 요구되는 자질·조건·자격)의 개념에 <span class="highlight">첨단 기술이 창조한 확장된 공간</span>(디지털·사이버·가상공간 등)이 접목된 개념입니다.</p>
+                <p>따라서 디지털 시민성은 이 확장된 공간 속에서 시민으로서 성찰하며 책임을 지고,<br>
+                    각종 부정적 현상(가짜뉴스, 사이버불링, 범죄 등)을 해결하기 위한 <span class="highlight">자질이자 태도</span>입니다.</p>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <h2>📜 시기별 맥락과 강조점의 변화</h2>
+            <div class="timeline">
+                
+                <div class="time-node">
+                    <div class="time-meta">
+                        <span class="era">1기 정보화 사회</span>
+                        <span class="period">1997년 ~ 2000년대 중반</span>
+                        <span class="focus">핵심: 지식 강조</span>
+                    </div>
+                    <div class="time-center"><div class="point"></div></div>
+                    <div class="time-text">
+                        <ul>
+                            <li>디지털 사회에 참여하는 역량이자 필수 조건</li>
+                            <li>온라인상의 적극적 소통 및 정치 참여 유도</li>
+                            <li>국가의 지식정보화와 정보격차 극복 강조</li>
+                            <li>시민 의식이 부족한 청소년 교육 필요성 대두</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="time-node">
+                    <div class="time-meta">
+                        <span class="era">2기 지식경제 사회</span>
+                        <span class="period">2000년대 중반 ~ 2010년대 중반</span>
+                        <span class="focus">핵심: 윤리와 가치 강조</span>
+                    </div>
+                    <div class="time-center"><div class="point"></div></div>
+                    <div class="time-text">
+                        <ul>
+                            <li>부정적 영향력과 사회 문제에 대한 대응 방안</li>
+                            <li>가상사회 도래 속 규범 및 행동방식 정립</li>
+                            <li>디지털 가속화에 따른 부정적 전망에 대응</li>
+                            <li>공동체 윤리 기반의 리터러시 강조</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="time-node">
+                    <div class="time-meta">
+                        <span class="era">3기 지능정보화 사회</span>
+                        <span class="period">2010년대 중반 ~ 현재</span>
+                        <span class="focus">핵심: 역량과 소양 강조</span>
+                    </div>
+                    <div class="time-center"><div class="point"></div></div>
+                    <div class="time-text">
+                        <ul>
+                            <li>기술 시대를 살아가는 모두가 갖추어야 할 리터러시</li>
+                            <li>기술 기반의 능동적인 사회문제 참여 역량</li>
+                            <li>디지털 기술 환경에서의 민주적 협업 능력</li>
+                            <li>인공지능, 빅데이터 등에 대응하는 리터러시</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>"비판적 사고와 디지털 소양의 조화를 꿈꿉니다."</p>
+        <p>© 2026 김미정. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

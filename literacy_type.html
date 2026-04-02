@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 디지털 리터러시 종류</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        /* 1. 공통 레이아웃 */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0; display: flex; flex-direction: column;
+            min-height: 100vh; font-family: 'Pretendard', sans-serif;
+            background-color: #f8faff; color: #333; overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* 2. 네비게이션 (통합 드롭다운 메뉴 적용) */
+        nav {
+            width: 100%; padding: 3vh 0 4.5vh 0;
+            border-bottom: 1.5px solid #f0f0f0;
+            background-color: #ffffff; position: sticky; top: 0; z-index: 1000;
+        }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 3.5vw; margin: 0; padding: 0; }
+        nav li { position: relative; }
+
+        nav a {
+            text-decoration: none; color: #222; font-weight: 800; font-size: 1.15rem;
+            padding-bottom: 8px; border-bottom: 3.5px solid transparent;
+            transition: all 0.25s ease; display: block;
+        }
+        nav a:hover { color: #007bff; border-bottom: 3.5px solid #007bff; }
+        .home-link { color: #007bff !important; }
+
+        /* 드롭다운 스타일 */
+        .dropdown {
+            position: absolute;
+            top: 100%; left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background-color: #ffffff;
+            display: flex; flex-direction: column; 
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            padding: 10px 0;
+            list-style: none;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            min-width: 150px;
+            z-index: 2000;
+        }
+
+        nav li:hover .dropdown {
+            opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(5px);
+        }
+
+        .dropdown a {
+            padding: 12px 20px; font-size: 1.05rem; font-weight: 700;
+            color: #555; border: none !important;
+            transition: background 0.2s;
+        }
+        .dropdown a:hover { background-color: #f8f9fa; color: #007bff; }
+
+        /* 3. 본문 인포그래픽 섹션 */
+        header { padding: 50px 20px 30px; animation: fadeInDown 0.8s ease-out; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        header h1 { font-size: 2.5rem; font-weight: 900; color: #1a334d; margin-bottom: 15px; }
+        header p { font-size: 1.15rem; color: #666; max-width: 850px; margin: 0 auto; line-height: 1.6; word-break: keep-all; font-weight: 600; }
+
+        .container {
+            max-width: 1100px; margin: 30px auto 80px;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;
+            padding: 0 20px; animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .info-card {
+            background: #ffffff; border-radius: 35px; padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; align-items: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #f0f4f8; position: relative;
+        }
+        .info-card:hover { transform: translateY(-15px); box-shadow: 0 25px 50px rgba(0,123,255,0.12); border-color: #007bff; }
+
+        .card-icon { font-size: 3.5rem; margin-bottom: 20px; }
+        .card-title { font-size: 1.6rem; font-weight: 800; color: #0056b3; margin-bottom: 15px; }
+        .card-desc { font-size: 1.05rem; line-height: 1.7; color: #444; word-break: keep-all; text-align: justify; }
+        .card-desc strong { color: #007bff; }
+
+        .tag {
+            margin-top: 20px; font-weight: 700; color: #007bff;
+            background: #eef6ff; padding: 5px 15px; border-radius: 50px; font-size: 0.9rem;
+        }
+
+        footer { padding: 30px 0; border-top: 1px solid #f0f0f0; color: #888; margin-top: 30px; }
+
+        /* 모바일 대응 */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="home-link">🏠 홈</a></li>
+            <li>
+                <a href="#">AI 디지털 역량</a>
+                <ul class="dropdown">
+                    <li><a href="concept.html">개념</a></li>
+                    <li><a href="system.html">체계</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">디지털 리터러시</a>
+                <ul class="dropdown">
+                    <li><a href="literacy_concept.html">개념</a></li>
+                    <li><a href="literacy_system.html">체계</a></li>
+                    <li><a href="literacy_type.html">종류</a></li>
+                </ul>
+            </li>
+            <li><a href="quiz.html">디지털 시민성</a></li>
+            <li><a href="game.html">게임</a></li>
+            <li><a href="info.html">자가진단</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>AI 디지털 리터러시의 종류</h1>
+        <p>기술의 발전과 사회적 영향력이 커짐에 따라 부각되고 있는 4가지 핵심 리터러시를 소개합니다.</p>
+    </header>
+
+    <main class="container">
+        <div class="info-card">
+            <div class="card-icon">🍳</div>
+            <div class="card-title">알고리즘 리터러시</div>
+            <p class="card-desc">
+                문제를 해결하기 위해 따라야 하는 <strong>일련의 단계적 절차나 규칙</strong>에 관한 능력입니다. 요리 레시피를 따라 요리를 완성하듯, 프로그램을 작성하거나 소프트웨어를 제작할 때 필요한 논리적 사고의 기초가 됩니다.
+            </p>
+            <div class="tag">#문제해결 #논리적절차</div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-icon">💻</div>
+            <div class="card-title">프로그래밍 리터러시</div>
+            <p class="card-desc">
+                알고리즘을 <strong>프로그래밍 언어(파이썬, 자바 등)</strong>를 통해 실제 프로그램으로 제작하는 능력입니다. 컴퓨터가 특정 작업을 수행하도록 명령어를 작성하고 구성하여 원하는 결과물을 만들어내는 실전 역량입니다.
+            </p>
+            <div class="tag">#언어구현 #프로그램제작</div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-icon">📊</div>
+            <div class="card-title">데이터 리터러시</div>
+            <p class="card-desc">
+                대규모 빅데이터 속에서 자신에게 <strong>필요한 정보를 신속하게 식별, 해석, 분석</strong>하는 능력입니다. 정보 과잉 사회에서 데이터를 토대로 합리적이고 현명한 의사결정을 내리기 위해 필수적으로 요구됩니다.
+            </p>
+            <div class="tag">#빅데이터 #합리적의사결정</div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-icon">⚖️</div>
+            <div class="card-title">AI 윤리 리터러시</div>
+            <p class="card-desc">
+                AI와 관련된 <strong>윤리적·도덕적 책임과 인식</strong>에 대한 능력입니다. 기술의 영향력을 감안하여 올바른 방식으로 개발하고, 문제 발생 시 책임 의식을 갖고 대하는 올바른 태도와 가치관을 의미합니다.
+            </p>
+            <div class="tag">#도덕적책임 #윤리의식</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 김미정. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
